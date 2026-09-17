@@ -19,6 +19,29 @@ This complements the automated tiers (unit / integration / testpack in `tests/`)
 
 ---
 
+## Stack startup (browser sanity — run first)
+
+Verifies the health-check-based startup (`make start-all`, `dev-init.sh`) from a
+user's point of view: tiers start in order and each is confirmed healthy before
+the next begins — no fixed sleeps, no "started!" banner over a crashed service.
+Run cold: `make stop-all` and `make database-local-stop` first.
+
+- [ ] `make start-all` waits for each tier and only proceeds after its health
+      check passes (surrealdb → api → worker); if a tier fails it stops with an
+      ERROR instead of printing "✅ All services started!".
+- [ ] http://localhost:5055/health returns `{"status":"healthy"}` once the API
+      is up (allow ~3 min — migrations run on startup).
+- [ ] First browser load of http://localhost:3000 renders the app without the
+      "Unable to Connect to API Server" banner — the frontend only starts
+      after the API is confirmed healthy.
+- [ ] Sign in, open a notebook, Ask a question → answer streams end to end.
+- [ ] Upload a small PDF → it processes (insights appear) without a manual
+      refresh — proves the worker came up after migrations, not before.
+- [ ] `make dev-status` (or `scripts/dev-herdr.sh status`) shows all four
+      services ✅.
+
+---
+
 ## Aisha — HR member
 
 - [ ] Logs in with her own email/password; never sees a shared-password prompt.
