@@ -33,8 +33,8 @@ make gateway  # WhatsApp adapter is enabled by default (OPEN_NOTEBOOK_WHATSAPP_E
 ## Step 3 — Link the number to an Open Notebook account
 
 - [ ] Web UI → **Settings → Chat integrations** → **Connect WhatsApp** — note the 6-digit code (10-minute expiry)
-- [ ] From *your own* WhatsApp, message the bot number: `/start <code>`
-- [ ] Bot replies `Linked as <your email>`
+- [ ] Link the account — either click **"This is my number — link it to my account"** in the dialog (one-click; the gateway reports its connected identity to the API), or from *your own* WhatsApp message the bot number: `/start <code>`
+- [ ] Bot replies `Linked as <your email>` (the one-click path shows it in the UI instead)
 - [ ] Settings page shows the linked identity under **Manage**
 
 **Record:** any delay or failure in the claim round-trip?
