@@ -21,7 +21,7 @@ The adapter uses [Baileys](https://github.com/WhiskeySockets/Baileys), an **unof
 ## Step 2 — Pair
 
 ```bash
-OPEN_NOTEBOOK_WHATSAPP_ENABLED=true make gateway
+make gateway  # WhatsApp adapter is enabled by default (OPEN_NOTEBOOK_WHATSAPP_ENABLED=false to disable)
 ```
 
 - [ ] Gateway logs show `internal token accepted`, then `whatsapp: scan this QR with WhatsApp → Settings → Linked devices → Link a device` followed by a **QR code** rendered in the terminal
