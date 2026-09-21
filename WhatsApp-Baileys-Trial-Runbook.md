@@ -54,7 +54,7 @@ make gateway  # WhatsApp adapter is enabled by default (OPEN_NOTEBOOK_WHATSAPP_E
 - [ ] Restart the gateway (Ctrl-C, start again) → **without** re-scanning the QR, the adapter reconnects and answering still works
 - [ ] Check `data/whatsapp-creds/` exists and is repopulated (Docker: inside the `/app/data` volume)
 - [ ] On the phone: **Settings → Linked devices** → remove the "Open Notebook" device → gateway logs a loud `RE-PAIR NEEDED`; next question gets no answer until re-paired
-- [ ] Re-pair by restarting the gateway and scanning the fresh QR (web UI → Settings → Chat integrations → Connect WhatsApp)
+- [ ] Re-pair needs no restart: the gateway wipes the logged-out session and a fresh QR appears automatically (web UI → Settings → Chat integrations → Connect WhatsApp)
 
 **Record:** did creds survive restarts? Did reconnects after transient network blips self-heal (watch for `connection closed ... reconnecting` lines)? Was the logout detection prompt and correct?
 
