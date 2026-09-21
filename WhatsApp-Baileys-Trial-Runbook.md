@@ -24,10 +24,9 @@ The adapter uses [Baileys](https://github.com/WhiskeySockets/Baileys), an **unof
 make gateway  # WhatsApp adapter is enabled by default (OPEN_NOTEBOOK_WHATSAPP_ENABLED=false to disable)
 ```
 
-- [ ] Gateway logs show `internal token accepted`, then `whatsapp: scan this QR with WhatsApp → Settings → Linked devices → Link a device` followed by a **QR code** rendered in the terminal
-  > The QR is rendered by the gateway itself (`qrcode-terminal`) from the `connection.update` event — Baileys 6.7.x deprecated its built-in `printQRInTerminal`, which now only prints a deprecation warning and no QR.
-- [ ] On the sacrificial phone: WhatsApp → **Settings → Linked devices → Link a device** → scan the QR
-- [ ] Logs show `whatsapp adapter connected`
+- [ ] Web UI → **Settings → Chat integrations** → **Connect WhatsApp** — a **pairing QR** appears (the gateway pushes it to the API via `PUT /api/integrations/whatsapp/pairing`; it rotates automatically). The QR is also rendered in the gateway terminal as a developer fallback — the web UI is the operator path.
+- [ ] On the sacrificial phone: WhatsApp → **Settings → Linked devices → Link a device** → scan the QR (web UI or terminal)
+- [ ] Gateway logs show `whatsapp adapter connected`; the dialog switches to "WhatsApp is connected
 
 **Record:** did WhatsApp show any warning during linking (unusual-activity prompts, verification loops)? How many scans did it take?
 
@@ -55,7 +54,7 @@ make gateway  # WhatsApp adapter is enabled by default (OPEN_NOTEBOOK_WHATSAPP_E
 - [ ] Restart the gateway (Ctrl-C, start again) → **without** re-scanning the QR, the adapter reconnects and answering still works
 - [ ] Check `data/whatsapp-creds/` exists and is repopulated (Docker: inside the `/app/data` volume)
 - [ ] On the phone: **Settings → Linked devices** → remove the "Open Notebook" device → gateway logs a loud `RE-PAIR NEEDED`; next question gets no answer until re-paired
-- [ ] Re-pair by restarting the gateway and scanning the fresh QR
+- [ ] Re-pair by restarting the gateway and scanning the fresh QR (web UI → Settings → Chat integrations → Connect WhatsApp)
 
 **Record:** did creds survive restarts? Did reconnects after transient network blips self-heal (watch for `connection closed ... reconnecting` lines)? Was the logout detection prompt and correct?
 
