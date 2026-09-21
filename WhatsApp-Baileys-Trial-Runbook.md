@@ -24,7 +24,8 @@ The adapter uses [Baileys](https://github.com/WhiskeySockets/Baileys), an **unof
 OPEN_NOTEBOOK_WHATSAPP_ENABLED=true make gateway
 ```
 
-- [ ] Gateway logs show `internal token accepted`, then a **QR code** renders in the terminal
+- [ ] Gateway logs show `internal token accepted`, then `whatsapp: scan this QR with WhatsApp → Settings → Linked devices → Link a device` followed by a **QR code** rendered in the terminal
+  > The QR is rendered by the gateway itself (`qrcode-terminal`) from the `connection.update` event — Baileys 6.7.x deprecated its built-in `printQRInTerminal`, which now only prints a deprecation warning and no QR.
 - [ ] On the sacrificial phone: WhatsApp → **Settings → Linked devices → Link a device** → scan the QR
 - [ ] Logs show `whatsapp adapter connected`
 
